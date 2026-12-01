@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- The Meridian mark. scripts/make-icons.mjs renders this page to the PNGs in assets/images.
+     ?bg=teal fills the square (app icon, favicon); no bg leaves it transparent (Android foreground, splash).
+     ?inset=0.2 shrinks the mark into the middle, for Android's adaptive-icon safe zone. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; }
+  body { display: grid; place-items: center; }
+  body.teal { background: #2D5D55; }
+  body.round { border-radius: 22%; overflow: hidden; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg id="mark" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round">
+  <circle cx="100" cy="104" r="62"/>
+  <ellipse cx="100" cy="104" rx="26" ry="62"/>
+  <path d="M38 104h124"/>
+  <circle cx="100" cy="24" r="10" fill="#fff" stroke="none"/>
+</svg>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('bg') === 'teal') document.body.classList.add('teal');
+  if (q.get('round') === '1') document.body.classList.add('round');
+  const inset = Number(q.get('inset') || 0.14);
+  const size = Math.min(innerWidth, innerHeight) * (1 - inset * 2);
+  const svg = document.getElementById('mark');
+  svg.style.width = svg.style.height = size + 'px';
+</script>
+</body>
+</html>

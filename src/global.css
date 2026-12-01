@@ -1,0 +1,9 @@
+/* Web only: page background behind the phone-width app, and the system font. */
+html,
+body {
+  background: #dde5e2;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
